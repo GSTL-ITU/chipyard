@@ -120,6 +120,9 @@ FIRESIM_SOURCE_DIRS = $(addprefix sims/firesim/,sim/firesim-lib sim/midas/target
 CHIPYARD_SOURCE_DIRS = \
 	$(filter-out $(base_dir)/generators/firechip,$(wildcard $(addprefix $(base_dir)/,generators/* fpga/fpga-shells fpga/src tools/stage))) \
 	$(addprefix $(base_dir)/,$(FIRESIM_SOURCE_DIRS))
+# Scala sources outside Chipyard, also compiled into the chipyard and
+# chipyard_fpga projects (build.sbt)
+CHIPYARD_SOURCE_DIRS += $(subst :, ,$(CHIPYARD_EXTRA_SCALA_DIRS) $(CHIPYARD_FPGA_EXTRA_SCALA_DIRS))
 CHIPYARD_SCALA_SOURCES = $(call lookup_srcs_by_multiple_type,$(CHIPYARD_SOURCE_DIRS),$(SCALA_EXT))
 CHIPYARD_VLOG_SOURCES = $(call lookup_srcs_by_multiple_type,$(CHIPYARD_SOURCE_DIRS),$(VLOG_EXT))
 TAPEOUT_SOURCE_DIRS = $(addprefix $(base_dir)/,tools/tapeout)

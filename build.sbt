@@ -237,6 +237,10 @@ lazy val chipyard = {
       if (useChisel7) file("tools/stage-chisel7/src/main/scala")
       else file("tools/stage/src/main/scala")
     })
+    // Scala source directories outside Chipyard (e.g. the configs of a project
+    // that has Chipyard as a submodule): CHIPYARD_EXTRA_SCALA_DIRS, colon-separated
+    .settings(Compile / unmanagedSourceDirectories ++=
+      sys.env.get("CHIPYARD_EXTRA_SCALA_DIRS").toSeq.flatMap(_.split(":")).filter(_.nonEmpty).map(file))
     .settings(dspExcludeSettings: _*)
 
   // Optional modules discovered via initialized submodules (no env or manifest)
@@ -470,6 +474,9 @@ lazy val fpga_shells = (project in file("./fpga/fpga-shells"))
 lazy val chipyard_fpga = (project in file("./fpga"))
   .dependsOn(chipyard, fpga_shells)
   .settings(commonSettings)
+  // as CHIPYARD_EXTRA_SCALA_DIRS, for sources that use the FPGA harnesses
+  .settings(Compile / unmanagedSourceDirectories ++=
+    sys.env.get("CHIPYARD_FPGA_EXTRA_SCALA_DIRS").toSeq.flatMap(_.split(":")).filter(_.nonEmpty).map(file))
 
 // Components of FireSim
 
